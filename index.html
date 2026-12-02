@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Loving Memory of Vivien</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="In Loving Memory of Vivien">
+<meta property="og:description" content="1941-2026 · Service details for Saturday, December 12th">
+<meta property="og:image" content="portrait.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f6f5f2; --ink: #3b3b38; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--paper); }
+  body { color: var(--ink); font-family: "Cormorant Garamond", Georgia, serif; }
+
+  .column { max-width: 560px; margin: 0 auto; position: relative; }
+
+  /* First panel stays put while the details slide up over it */
+  .cover {
+    position: sticky; top: 0;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column;
+    background: var(--paper);
+  }
+  .cover img, .details img { display: block; width: 100%; height: auto; }
+
+  .hint {
+    flex: 1; min-height: 96px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 20px 16px 28px;
+    font-weight: 300; font-size: 13px; letter-spacing: 0.32em; text-transform: uppercase;
+    text-align: center;
+  }
+  .hint .line { width: 1px; height: 44px; background: currentColor; opacity: .55; transform-origin: top; animation: drop 2.4s ease-in-out infinite; }
+  @keyframes drop { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: .55; } 100% { transform: scaleY(1); opacity: 0; } }
+
+  .details {
+    position: relative; z-index: 2;
+    background: var(--paper);
+    box-shadow: 0 -18px 40px rgba(0,0,0,.18);
+  }
+  .details img { opacity: 0; transform: translateY(18px); transition: opacity 1.1s ease, transform 1.1s ease; }
+  .details.in img { opacity: 1; transform: none; }
+
+  /* Envelope opening */
+  body.sealed { overflow: hidden; }
+  .intro {
+    position: fixed; inset: 0; z-index: 10; border: 0; padding: 0; margin: 0; width: 100%;
+    background: #ebe9e3; color: var(--ink); font: inherit; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px;
+    transition: opacity .9s ease 3.1s, visibility 0s linear 4s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .intro.open { opacity: 0; visibility: hidden; }
+  .env {
+    position: relative; width: min(80vw, 60vh, 380px); aspect-ratio: 7.25 / 5.25;
+    perspective: 1400px; filter: drop-shadow(0 18px 26px rgba(0,0,0,.18));
+    transition: transform 1.2s ease .9s;
+  }
+  .intro.open .env { transform: translateY(55%); }
+  .env > * { position: absolute; }
+  .env .back { inset: 0; background: #e4dcc6; border-radius: 3px; z-index: 0; }
+  .env .card {
+    left: 50%; top: 50%; width: 65%; height: auto; display: block; z-index: 2;
+    transform: translate(-50%, -50%) rotate(-90deg);
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+    transition: transform 1.5s cubic-bezier(.3,.1,.2,1) .8s;
+  }
+  .intro.open .card { animation: rise 2s cubic-bezier(.4,.1,.3,1) .8s forwards; }
+  @keyframes rise {
+    0%   { transform: translate(-50%, -50%) rotate(-90deg); }
+    55%  { transform: translate(-50%, -133%) rotate(-90deg); }
+    100% { transform: translate(-50%, -133%) rotate(0deg); }
+  }
+  .env .side { inset: 0; z-index: 3; border-radius: 3px; }
+  .env .l { background: #f1ead8; clip-path: polygon(0 0, 52% 56%, 0 100%); }
+  .env .r { background: #efe8d5; clip-path: polygon(100% 0, 48% 56%, 100% 100%); }
+  .env .b { background: #f6f0e1; clip-path: polygon(0 100%, 50% 50%, 100% 100%); }
+  .env .flapwrap {
+    inset: 0; z-index: 4; transform-origin: top center; transform-style: preserve-3d;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.12));
+    transition: transform .9s ease .15s, z-index 0s linear .6s;
+  }
+  .env .flap { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .intro.open .flapwrap { transform: rotateX(180deg); z-index: 1; }
+  .env .seal {
+    left: 50%; top: 60%; width: 11%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 5;
+    border-radius: 50%; background: radial-gradient(circle at 35% 30%, #c9d1bf, #a9b39d);
+    box-shadow: 0 2px 5px rgba(0,0,0,.25), inset 0 0 0 3px rgba(255,255,255,.18);
+    display: flex; align-items: center; justify-content: center;
+    font-style: italic; font-size: clamp(18px, 6vw, 30px); color: #fbfaf7;
+    transition: opacity .3s ease;
+  }
+  .intro.open .seal { opacity: 0; }
+  .tap { font-weight: 300; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; transition: opacity .3s ease; }
+  .intro.open .tap { opacity: 0; }
+  .intro:focus-visible .tap { text-decoration: underline; text-underline-offset: 6px; }
+  .intro:focus { outline: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro, .env, .env .card, .env .flapwrap { transition: opacity .3s ease !important; }
+    .intro { transition-delay: 0s !important; }
+    .intro.open .env, .intro.open .flapwrap { transform: none; }
+    .intro.open .card { animation: none; }
+    .cover { position: static; }
+    .hint .line { animation: none; }
+    .details img { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body class="sealed">
+<button class="intro" id="intro" type="button" aria-label="Open the memorial announcement for Vivien">
+  <span class="env" aria-hidden="true">
+    <span class="back"></span>
+    <img class="card" src="portrait.jpg" alt="">
+    <span class="side l"></span><span class="side r"></span><span class="side b"></span>
+    <span class="flapwrap"><svg class="flap" viewBox="0 0 725 525" preserveAspectRatio="none"><path d="M0 0 L725 0 L382 316 Q362.5 334 343 316 Z" fill="#f4eddc"/></svg></span>
+    <span class="seal"></span>
+  </span>
+  <span class="tap">Tap to open</span>
+</button>
+<main class="column">
+  <section class="cover">
+    <img src="portrait.jpg" width="1429" height="2000"
+         alt="Black and white bridal portrait of Vivien, smiling in her veil. Text reads: In loving memory of Vivien, 1941 to 2026.">
+    <div class="hint" aria-hidden="true">
+      <span>Scroll for service details</span>
+      <span class="line"></span>
+    </div>
+  </section>
+
+  <section class="details" id="details">
+    <img src="details.jpg" width="1429" height="2000"
+         alt="Saturday, December 12th. Funeral Mass at 10:00 AM, St. Augustine Catholic Church, 1400 Miller Rd., Coral Gables, FL 33146. Cemetery Service at 12:00 PM, Memorial Park Cemetery, 6200 SW 77th Avenue, Miami, FL 33143. Gathering in her memory at 2:00 PM, 720 Anastasia Ave., Coral Gables, FL 33134. Together, let us honor her life, share our memories, and celebrate her legacy of love.">
+  </section>
+</main>
+<script>
+  (function () {
+    var intro = document.getElementById('intro');
+    intro.addEventListener('click', function () {
+      if (intro.classList.contains('open')) return;
+      intro.classList.add('open');
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { document.body.classList.remove('sealed'); intro.remove(); }, reduce ? 400 : 4100);
+    });
+  })();
+  (function () {
+    var d = document.getElementById('details');
+    if (!('IntersectionObserver' in window)) { d.classList.add('in'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { d.classList.add('in'); io.disconnect(); } });
+    }, { threshold: 0.08 });
+    io.observe(d);
+  })();
+</script>
+</body>
+</html>
